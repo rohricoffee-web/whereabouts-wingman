@@ -32,7 +32,7 @@ Check `~/Documents/Whereabouts/` to see what already exists, then offer the next
 |---|---|---|
 | 1. Setup | always first: is a browser connected? | `references/setup.md` (part 1) |
 | 2. Interview | no `profile.md` yet, or it is older than 3 months | `references/interview.md` |
-| 3. Export old addresses | old ADAMS still online and no export yet | `references/adams-export.md` |
+| 3. Export old addresses | old ADAMS still online and no export yet; needs Claude in Chrome | `references/adams-export.md` |
 | 4. Choose addresses | after the export | section below |
 | 5. Enter addresses | athlete says yes | `references/athlete-center.md` (address book) |
 | 6. Fill a quarter | athlete asks, usually 2–4 weeks before the deadline | section below, `references/setup.md` (part 2: Gmail/Calendar), `references/athlete-center.md` |

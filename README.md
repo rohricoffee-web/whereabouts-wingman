@@ -19,7 +19,7 @@ A free Claude skill for athletes in an anti-doping testing pool. It helps with t
 
 ## What you need
 - A paid Claude plan (Pro, Max, Team or Enterprise).
-- Claude Code (terminal or the Claude desktop app) and a browser Claude can use: the "Claude in Chrome" extension or the desktop app's built-in browser.
+- Claude Code (terminal or the Claude desktop app) and the "Claude in Chrome" extension (needed for the ADAMS export; the desktop app's built-in browser cannot run the export).
 - Your own login for the Athlete Center. You always log in yourself; Claude never sees your password.
 
 ## Install
