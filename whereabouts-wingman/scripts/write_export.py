@@ -5,7 +5,7 @@ into old-adams-addresses.csv and .md, print checksums (to compare with script D)
 Usage: python3 write_export.py rows.tsv ~/Documents/Whereabouts
 Only reads the TSV and writes two files into the output folder. No network.
 """
-import csv, hashlib, sys
+import csv, hashlib, re, sys
 from collections import Counter
 from pathlib import Path
 
@@ -37,6 +37,21 @@ def main():
     dups = [i + 1 for i, r in enumerate(rows) if key["\t".join(r[1:7]).lower()] > 1]
     empty = {c: [i + 1 for i, r in enumerate(rows) if len(r) == len(COLS) and not r[COLS.index(c)]]
              for c in ("City", "Postcode", "Country")}
+    # near-duplicates: same postcode and similar street (lower case, no punctuation; house number must match)
+    norm = lambda a: re.sub(r"[^a-z0-9 ]", " ", a.lower()).split()
+    near = []
+    for i in range(len(rows)):
+        for j in range(i + 1, len(rows)):
+            a, b = rows[i], rows[j]
+            if len(a) != len(COLS) or len(b) != len(COLS) or not a[5].strip() or a[5].strip() != b[5].strip():
+                continue
+            if i + 1 in dups and j + 1 in dups and key["\t".join(a[1:7]).lower()] > 1 and "\t".join(a[1:7]).lower() == "\t".join(b[1:7]).lower():
+                continue  # already an exact duplicate
+            wa, wb = set(norm(a[1])), set(norm(b[1]))
+            na, nb = {w for w in wa if w.isdigit()}, {w for w in wb if w.isdigit()}
+            words_a, words_b = wa - na, wb - nb
+            if na == nb and words_a and words_b and len(words_a & words_b) / min(len(words_a), len(words_b)) >= 0.5:
+                near.append(f"{i + 1}~{j + 1}")
     dots = [i + 1 for i, l in enumerate(lines) if "..." in l or "…" in l]
 
     print("checksums:", " ".join(sums))
@@ -44,6 +59,7 @@ def main():
     print("wrong column count or ERROR (fix before reporting):", [i + 1 for i in bad] or "none")
     print("contains [TRUNCATED] (re-read one by one):", [i + 1 for i in trunc] or "none")
     print("same address as another row:", dups or "none")
+    print("possible duplicates (same postcode, similar street; only a hint):", near or "none")
     for c, v in empty.items():
         print(f"empty {c}:", v or "none")
     print('contains "...":', dots or "none")

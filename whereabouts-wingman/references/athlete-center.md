@@ -6,10 +6,15 @@ Learned from a real quarter (Q1 2027). The site is slow: after every click wait,
 - Use the normal forms. Don't call internal app functions to save data: that would skip the address and map checks.
 - Every day of the quarter needs exactly 1 overnight address, 1 60-minute slot and 1 main training location (or "no training").
 - The calendar shows times in the browser's time zone. An entry abroad looks shifted (e.g. 09:00 in Sydney shows as 23:00 the day before in Europe). Enter times in the local time of the place.
-- The deadline shown in the tool counts; if it differs from what the athlete was told, point it out.
+- Take the deadline of a quarter from the Quarters page, not from the dashboard. The dashboard counter "X days left until submission deadline" refers to the next open quarter, which may not be the one you are working on. Always say which quarter a deadline belongs to. If it differs from what the athlete was told, point it out.
 - Never click "Submit quarter".
 
+## Reading the state
+- Open the Quarters page. "Current quarter" and "Upcoming quarters" often load empty at first: wait a few seconds (or click the section) and read again before concluding there are no quarters.
+- For each quarter note: status (submitted or not), deadline, issue count.
+
 ## Address book
+- The list shows about 10 addresses, then a "Load more..." button. Click it until it is gone, then read the whole list.
 - Read the existing address book first, so nothing is entered twice.
 - Add one address at a time. The city must be chosen from the tool's list: check the chosen city carefully (similar names get mixed up), and confirm the map pin.
 - If the city or village is not in the list, don't pick a similar one. Skip it and note it for the athlete.
