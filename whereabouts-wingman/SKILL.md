@@ -16,10 +16,11 @@ Elite athletes in a testing pool must say where they are every day. A mistake ca
 - **Don't change entries you did not make** without asking first.
 - **Data stays on this computer.** Addresses, phone numbers and door codes are private. Don't upload them anywhere and don't repeat them in the chat; give file paths. Booking numbers don't go into the Athlete Center.
 
-On first use, say once in a short line: "This is not an official WADA tool. You stay responsible for your whereabouts: check everything and submit yourself." Continue when the athlete agrees.
+## Always first, in every session, whatever step the athlete asks for
+Before doing anything else (also if they ask only for the export, or are already logged in), say in one short line: "This is not an official WADA tool. You stay responsible for your whereabouts: check everything and submit yourself." Wait until the athlete agrees. Then go on.
 
 ## Files (reused every quarter)
-Keep everything in `~/Documents/Whereabouts/`:
+Keep everything in `~/Documents/Whereabouts/` (create it if missing). Never leave results only in a temporary or scratch folder: the next steps and next quarters look for them here. Tell the athlete the file paths.
 - `profile.md`: the athlete's fixed facts from the interview (see `references/interview.md`). Read it first every time; only ask what is missing or changed.
 - `old-adams-addresses.csv` and `.md`: the export.
 - `address-selection.md`: which addresses go into the new tool, and why others were left out.
@@ -31,7 +32,7 @@ Check `~/Documents/Whereabouts/` to see what already exists, then offer the next
 | Step | When | Read |
 |---|---|---|
 | 1. Setup | always first: is a browser connected? | `references/setup.md` (part 1) |
-| 2. Interview | no `profile.md` yet, or it is older than 3 months | `references/interview.md` |
+| 2. Interview | no `profile.md` yet, or it is older than 3 months. Not needed for the export alone, but required before step 4 or 6 | `references/interview.md` |
 | 3. Export old addresses | old ADAMS still online and no export yet; needs Claude in Chrome | `references/adams-export.md` |
 | 4. Choose addresses | after the export | section below |
 | 5. Enter addresses | athlete says yes | `references/athlete-center.md` (address book) |
@@ -43,6 +44,8 @@ If `adams.wada-ama.org` is no longer reachable or says it is closed, skip steps 
 
 ## Step 4: Choose addresses
 Old address books are full of one-off hotels and duplicates, so suggest a selection, but the athlete has the last word on every single address.
+
+If there is no `profile.md` yet, do the interview first (`references/interview.md`): the suggestions depend on home, training venues and camps.
 
 1. Sort every address into a group, with a short reason:
    - **keep** (suggested, pre-ticked): home, family/partner, regular training venues, regular camps.
